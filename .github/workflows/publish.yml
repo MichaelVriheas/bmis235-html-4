@@ -93,3 +93,18 @@ jobs:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+
+      # Optional: trigger a Git-connected Cloudflare Pages build after scheduled
+      # data refreshes, including bot commits marked [skip ci]. No extra API calls.
+      - name: Request Cloudflare Pages refresh if configured
+        if: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
+        env:
+          CLOUDFLARE_PAGES_DEPLOY_HOOK: ${{ secrets.CLOUDFLARE_PAGES_DEPLOY_HOOK }}
+        run: |
+          set -euo pipefail
+          if [ -z "${CLOUDFLARE_PAGES_DEPLOY_HOOK:-}" ]; then
+            echo "Cloudflare deploy hook is not configured; skipping."
+            exit 0
+          fi
+          curl --fail --silent --show-error --max-time 30 -X POST "$CLOUDFLARE_PAGES_DEPLOY_HOOK" -o /dev/null
+          echo "Cloudflare Pages build requested."
