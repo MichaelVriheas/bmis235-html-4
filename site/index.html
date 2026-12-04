@@ -21,6 +21,16 @@
     .assignment-problem-inner{padding:19px 0;display:grid;gap:8px}
     .assignment-problem p{margin:0;font-size:14px;line-height:1.55;max-width:118ch}
     .assignment-problem strong{color:#b6e7e3;font-weight:750}
+    .assignment-tools,.assignment-reflection{border:1px solid var(--border);border-radius:16px;background:var(--paper);box-shadow:var(--shadow);padding:19px;margin:0 0 18px}
+    .assignment-tools h2,.assignment-reflection h2{font-size:19px;line-height:1.25;margin:0 0 8px;color:var(--navy)}
+    .assignment-tools-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px}
+    .assignment-tool-link{display:block;border:1px solid #d5dfe9;border-radius:10px;padding:12px;text-decoration:none;color:var(--ink);background:#f7fafb}
+    .assignment-tool-link:hover{border-color:var(--teal);background:var(--soft)}
+    .assignment-tool-link strong{display:block;color:var(--teal-dark);margin-bottom:4px;font-size:14px}
+    .assignment-tool-link span{display:block;font-size:13px}
+    .assignment-reflection{margin:18px 0 0}
+    .assignment-reflection p{margin:7px 0;font-size:14px;max-width:110ch}
+    .assignment-reflection a{font-weight:650}
     .site-header{background:#fff;border-bottom:1px solid var(--border);position:relative;overflow:hidden}
     .masthead{min-height:102px;display:flex;justify-content:space-between;align-items:center;gap:22px;position:relative;z-index:1}
     .brand{display:flex;align-items:center;gap:14px;min-width:0}
@@ -240,6 +250,13 @@
     </div>
   </header>
   <main class="container page-main">
+    <section class="assignment-tools" aria-labelledby="learning-tools-title">
+      <h2 id="learning-tools-title">Learning tools</h2>
+      <div class="assignment-tools-grid">
+        <a class="assignment-tool-link" href="#filters"><strong>1. Apartment marketplace &amp; comparison</strong><span>Filter real rental listings by budget and neighborhood, explore the map, and compare two or three apartments side by side.</span></a>
+        <a class="assignment-tool-link" href="./market-insights.html"><strong>2. Market Insights</strong><span>Study observed median asking rents, listing counts by neighborhood, and changes across comparable saved rental searches.</span></a>
+      </div>
+    </section>
     <section class="filter-panel" id="filters" aria-label="Search filters">
       <div class="filter-title"><div class="filter-heading"><svg><use href="#i-sliders"/></svg> Refine your search</div><span class="filter-meta">Automatic source updates · August 2027 move goal</span></div>
       <div class="filter-grid">
@@ -271,6 +288,13 @@
       </section>
     </div>
     <footer class="footer">Research tool only. RentCast listings are provider-reported active at the last check, not guaranteed available now; FirstMover listings are historical. Asking base rents may exclude additional charges, Neighborhoods use NYC's 2020 Neighborhood Tabulation Areas and an approximate GW Bridge northern cutoff; campus distances are straight-line rather than walking distances. Walking and transit links open current Google Maps routes. Obvious room shares are filtered, but private-unit status is not independently verified. This site is not affiliated with Columbia University, RentCast, FirstMover, StreetEasy or Zillow. <a href="https://www.firstmovernyc.com/open-data" target="_blank" rel="noopener noreferrer">FirstMover Open Data (CC0)</a>. Favorites stay in this browser; some external apartment searches may not locate an exact listing.</footer>
+    <section class="assignment-reflection" id="did-it-work" aria-labelledby="reflection-title">
+      <h2 id="reflection-title">Did it work?</h2>
+      <p><strong>Progress:</strong> The two tools bring apartment research and neighborhood-level price comparisons into one place. I can compare actual asking rents rather than relying on scattered listings alone.</p>
+      <p><strong>Accuracy check (December 3, 2026):</strong> The saved RentCast dataset contained 55 qualifying apartments; all were studios or one-bedrooms priced between $2,250 and $3,000. An independent recalculation from those records reproduced the $2,800 median and the neighborhood counts and medians. For example, Manhattanville had four records with a median asking rent of $2,500. These are sampled asking rents, not verified leases or market-wide averages. Sources: <a href="./data/rentcast.json">saved rental records</a> and <a href="./data/market-history.json">saved market statistics</a>.</p>
+      <p><strong>Iteration:</strong> The site was revised to include a Hide/Restore feature so unwanted apartments can be excluded without deleting the underlying market data. The personal shortlist also now accepts multiple manually added links.</p>
+      <p><strong>Learning and peer testing:</strong> My own study results, comparison against relevant class material, and a classmate's testing feedback still need to be documented. A revision based on that feedback will be recorded here after testing.</p>
+    </section>
   </main>
   <aside class="compare-dock" id="compare-dock" aria-label="Selected apartments for comparison" hidden>
     <div class="compare-dock-main"><strong>Compare apartments</strong><span id="compare-count" role="status" aria-live="polite">0 of 3 selected</span></div>
