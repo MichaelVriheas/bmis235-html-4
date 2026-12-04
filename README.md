@@ -10,7 +10,7 @@ A personal, self-updating apartment search dashboard for an **August 2027** move
 
 ## Live website
 
-https://michaelvriheas.github.io/nyc-apartment-finder/
+https://michaelvriheas.github.io/bmis235-html-4/
 
 ## Data sources — clearly distinguished on the website
 
@@ -62,7 +62,7 @@ For real walking or subway routes, the table links out to Google Maps for curren
 
 ## Market Insights (separate page)
 
-Open [Market Insights](https://michaelvriheas.github.io/nyc-apartment-finder/market-insights.html) from the navigation bar beside **Marketplace**. This is a separate static page (`site/market-insights.html`); it does not clutter the apartment marketplace and it does not need an additional hosting service.
+Open [Market Insights](https://michaelvriheas.github.io/bmis235-html-4/market-insights.html) from the navigation bar beside **Marketplace**. This is a separate static page (`site/market-insights.html`); it does not clutter the apartment marketplace and it does not need an additional hosting service.
 
 - **Snapshot overview:** number of sampled matching listings, median advertised base rent (when at least three observations exist), distinct comparable data checks, and latest check date
 - **Neighborhood medians:** side-by-side comparisons across the eight selected Manhattan areas, with counts visible; medians for fewer than three sampled matches are deliberately withheld
