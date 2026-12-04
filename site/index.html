@@ -17,6 +17,10 @@
     button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #66c8c7;outline-offset:2px}
     a{color:var(--teal-dark)}
     .container{width:min(100% - 46px,1660px);margin:0 auto}
+    .assignment-problem{background:var(--navy);color:#fff;border-bottom:3px solid #62b8b8}
+    .assignment-problem-inner{padding:19px 0;display:grid;gap:8px}
+    .assignment-problem p{margin:0;font-size:14px;line-height:1.55;max-width:118ch}
+    .assignment-problem strong{color:#b6e7e3;font-weight:750}
     .site-header{background:#fff;border-bottom:1px solid var(--border);position:relative;overflow:hidden}
     .masthead{min-height:102px;display:flex;justify-content:space-between;align-items:center;gap:22px;position:relative;z-index:1}
     .brand{display:flex;align-items:center;gap:14px;min-width:0}
@@ -206,6 +210,13 @@
   </style>
 </head>
 <body>
+  <section class="assignment-problem" aria-label="Problem statement">
+    <div class="container assignment-problem-inner">
+      <p><strong>The problem:</strong> I am trying to learn which neighborhoods near Columbia University I can realistically afford before moving to New York City in August 2027, but apartment listings are scattered across different websites and difficult to compare.</p>
+      <p><strong>How I know it's real:</strong> I have already had to collect individual StreetEasy links from BuzzedIn alerts and figure out which apartments fit my budget and are close enough to Columbia.</p>
+      <p><strong>What "fixed" looks like:</strong> I would be able to use one website to compare studios and one-bedroom apartments within my $2,250–$3,000 monthly budget, track changes in rent and availability, and better understand what I can expect to pay before I move.</p>
+    </div>
+  </section>
   <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
     <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
     <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.8a5.5 5.5 0 0 0-7.8 0L12 5.9l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.4a5.5 5.5 0 0 0 0-7.8Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" fill="none"/></symbol>
