@@ -13,7 +13,7 @@ const manual = JSON.parse(fs.readFileSync("site/data/manual.json","utf8"));
 const expectedTotal=rentcast.listings.length+manual.listings.length;
 assert.ok(rentcast.listings.length>0,"The saved RentCast snapshot must contain test fixtures");
 
-async function loadPage(selectedIds = [], hiddenIds = []) {
+async function loadPage(selectedIds = [], hiddenIds = [], rentOverrides = {}) {
   const elements=new Map(),allElements=[],errors=[];
   class Node {
     constructor(tag="div") {
@@ -77,9 +77,11 @@ async function loadPage(selectedIds = [], hiddenIds = []) {
     getItem:k=>store.get(k)??null,
     setItem:(k,v)=>store.set(k,String(v))
   };
+  const withRentOverrides=dataset=>({...dataset,listings:dataset.listings.map(x=>
+    Object.hasOwn(rentOverrides,String(x.id))?{...x,rent:rentOverrides[String(x.id)]}:x)});
   const fetch=async path=>({
     ok:path==="./data/rentcast.json"||path==="./data/manual.json"||path==="./data/approved-photos.json",
-    json:async ()=>path==="./data/rentcast.json"?rentcast:path==="./data/manual.json"?manual:{"photos":{}}
+    json:async ()=>path==="./data/rentcast.json"?withRentOverrides(rentcast):path==="./data/manual.json"?withRentOverrides(manual):{"photos":{}}
   });
   const logger={
     log:()=>{},warn:()=>{},
@@ -121,6 +123,26 @@ function descendants(node){
     .map(x=>x.dataset.listingId);
   assert.deepEqual(manualCardIds.sort(),manual.listings.map(x=>x.id).sort(),
     "Each saved apartment must have a visible card with its permanent manual ID");
+  // Fixed test prices make the arithmetic independent of live rental changes.
+  const sampleIds=[...rentcast.listings,...manual.listings].slice(0,3).map(x=>String(x.id));
+  assert.equal(sampleIds.length,3,"Comparison needs three test listings");
+  async function checkRentPremiums(ids,prices,monthly,annual){
+    const overrides=Object.fromEntries(ids.map((id,i)=>[id,prices[i]]));
+    const state=await loadPage(ids,[],overrides);
+    state.elements.get("compare-open").events.click[0]();
+    const rows=descendants(state.elements.get("compare-table-host")).filter(n=>n.tag==="tr");
+    const cells=label=>{
+      const row=rows.find(n=>n.children[0]?.textContent===label);
+      assert.ok(row,"Missing rent difference row: "+label);
+      return row.children.slice(1).map(n=>n.textContent);
+    };
+    assert.deepEqual(cells("Extra rent / month vs. lowest"),monthly);
+    assert.deepEqual(cells("Extra rent / year vs. lowest"),annual);
+  }
+  await checkRentPremiums(sampleIds.slice(0,2),[2850,2550],["+$300","$0 (lowest)"],["+$3,600","$0 (lowest)"]);
+  await checkRentPremiums(sampleIds,[3000,2550,2850],["+$450","$0 (lowest)","+$300"],["+$5,400","$0 (lowest)","+$3,600"]);
+  await checkRentPremiums(sampleIds,[2550,2550,2700],["$0 (lowest)","$0 (lowest)","+$150"],["$0 (lowest)","$0 (lowest)","+$1,800"]);
+  await checkRentPremiums(sampleIds.slice(0,2),[2550.25,2550.50],["$0 (lowest)","+$0.25"],["$0 (lowest)","+$3"]);
   await loadPage([String(rentcast.listings[0].id)]);
   const firstId=String(rentcast.listings[0].id);
   await loadPage([], [firstId]); // A hidden apartment remains hidden after a reload.
@@ -143,5 +165,5 @@ function descendants(node){
   assert.equal(JSON.parse(state.store.get("nyc-apartment-hidden-v1")).length,0,"Restoring should clear the personal exclusion");
   state.elements.get("all").events.click[0]();
   assert.equal(state.elements.get("count").textContent,expectedTotal+" matching listings","Restored apartment should return to marketplace");
-  console.log("Passed startup smoke tests: listing refresh, saved comparisons, hide/restore and reload persistence.");
+  console.log("Passed startup smoke tests: listing refresh, saved comparisons, rent premiums, hide/restore and reload persistence.");
 })().catch(err=>{console.error(err);process.exitCode=1;});

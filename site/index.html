@@ -292,7 +292,7 @@
       <h2 id="reflection-title">Did it work?</h2>
       <p><strong>Progress:</strong> The two tools bring apartment research and neighborhood-level price comparisons into one place. I can compare actual asking rents rather than relying on scattered listings alone.</p>
       <p><strong>Accuracy check (December 3, 2026):</strong> The saved RentCast dataset contained 55 qualifying apartments; all were studios or one-bedrooms priced between $2,250 and $3,000. An independent recalculation from those records reproduced the $2,800 median and the neighborhood counts and medians. For example, Manhattanville had four records with a median asking rent of $2,500. These are sampled asking rents, not verified leases or market-wide averages. Sources: <a href="./data/rentcast.json">saved rental records</a> and <a href="./data/market-history.json">saved market statistics</a>.</p>
-      <p><strong>Iteration:</strong> The site was revised to include a Hide/Restore feature so unwanted apartments can be excluded without deleting the underlying market data. The personal shortlist also now accepts multiple manually added links.</p>
+      <p><strong>Iteration:</strong> The site was revised to include a Hide/Restore feature so unwanted apartments can be excluded without deleting the underlying market data. The personal shortlist also now accepts multiple manually added links. I also added monthly and annual rent differences to the apartment comparison tool, so the cost of choosing a more expensive unit is immediately visible.</p>
       <p><strong>Learning and peer testing:</strong> My own study results, comparison against relevant class material, and a classmate's testing feedback still need to be documented. A revision based on that feedback will be recorded here after testing.</p>
     </section>
   </main>
@@ -307,7 +307,7 @@
   <dialog id="compare-dialog" class="compare-dialog" aria-labelledby="compare-dialog-title">
     <div class="compare-dialog-inner">
       <div class="compare-dialog-head">
-        <div><h2 id="compare-dialog-title">Apartment comparison</h2><p>Compare asking prices and reported details. Commute routes open in Google Maps.</p></div>
+        <div><h2 id="compare-dialog-title">Apartment comparison</h2><p>Compare asking prices and reported details. Extra rent is calculated against the lowest-priced selected apartment; annual differences assume 12 months at the same advertised base rent. Commute routes open in Google Maps.</p></div>
         <button id="compare-close" class="compare-dialog-close" type="button">Close ✕</button>
       </div>
       <div id="compare-table-host" class="compare-table-scroll" aria-label="Side-by-side comparison table"></div>
@@ -517,9 +517,18 @@
       }
       head.append(headers);table.append(head);
       const body=document.createElement("tbody");
+      // Compare each property's advertised base rent against the cheapest selected unit.
+      const rentCents=x=>Math.round(Number(x.rent)*100);
+      const lowestRentCents=Math.min(...properties.map(rentCents));
+      const premium=(x,months)=>{
+        const difference=(rentCents(x)-lowestRentCents)*months;
+        return difference===0?"$0 (lowest)":"+"+money(difference/100);
+      };
       const rows=[
         {label:"Base rent / month",value:x=>money(x.rent),score:x=>Number(x.rent),min:true},
         {label:"Annualized base rent",value:x=>money(Number(x.rent)*12),score:x=>Number(x.rent)*12,min:true},
+        {label:"Extra rent / month vs. lowest",value:x=>premium(x,1),score:rentCents,min:true},
+        {label:"Extra rent / year vs. lowest",value:x=>premium(x,12),score:rentCents,min:true},
         {label:"Apartment type",value:x=>Number(x.bedrooms)===0?"Studio":"1 bedroom"},
         {label:"Neighborhood (approx.)",value:x=>x.area||"Not reported"},
         {label:"Floor area",value:x=>compareArea(x)!=null?Math.round(compareArea(x)).toLocaleString()+" sq ft":"Not reported"},
